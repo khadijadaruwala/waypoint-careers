@@ -1,0 +1,48 @@
+Issue ID,Parent ID,Issue Type,Summary,Description,Priority,Story Points,Sprint,Due Date,Labels
+E1,,Epic,Phase 0 - Planning and Setup,Repo README folder structure and env template for Waypoint Career,High,,,,waypoint
+E2,,Epic,Phase 1 - Backend and Auth,Express server PostgreSQL schema JWT auth and job API endpoints,High,,,,waypoint
+E3,,Epic,Phase 2 - Frontend Core,Jobs page dashboard save and track jobs auth pages match score,High,,,,waypoint
+E4,,Epic,Phase 3 - Tracker and Charts,Kanban status tracker Recharts stats and responsive polish,Medium,,,,waypoint
+E5,,Epic,Phase 4 - Contacts AI Email and Deploy,Contact management Gemini outreach email generator and deployment,Medium,,,,waypoint
+S1,E1,Task,Create waypoint-career GitHub repo and folder structure,Init repo clone locally create client and server folders,Highest,1,Sprint 1,2026-08-10,setup
+S2,E1,Task,Add README.md and .env.example,Project description and env variable names with no real values,High,1,Sprint 1,2026-08-10,setup
+S3,E1,Task,Backend init - npm init and install core dependencies,express cors axios dotenv node-cron express-validator jsonwebtoken bcryptjs sequelize pg,High,1,Sprint 1,2026-08-10,backend
+S4,E1,Task,Create server/index.js with basic Express server,Server listens on port 3001,High,2,Sprint 1,2026-08-11,backend
+S5,E2,Story,Build GET /api/jobs calling RemoteOK,Return raw job JSON array no auth key needed,Highest,3,Sprint 1,2026-08-11,backend api
+S6,E1,Task,Set up git branching model,Feature branches merge vs rebase documented in cheat sheet,Medium,1,Sprint 1,2026-08-12,git
+S7,E1,Task,Scaffold frontend with Vite and React,npm create vite client -- --template react,High,1,Sprint 1,2026-08-12,frontend
+S8,E3,Story,Install frontend dependencies,axios react-router-dom tailwindcss,Medium,2,Sprint 1,2026-08-13,frontend
+S9,E3,Story,Build JobsPage component fetching real job data,Calls GET /api/jobs via Axios and renders job titles,Highest,3,Sprint 1,2026-08-13,frontend
+S10,E2,Task,Milestone - confirm end to end job data flow,Real RemoteOK data visible on screen in React,Highest,1,Sprint 1,2026-08-14,milestone
+S11,E1,Task,Confirm folder structure matches spec,client server routes services models middleware,Medium,2,Sprint 1,2026-08-15,setup
+S12,E2,Story,Add Adzuna as second job source,server/services/adzuna.js following RemoteOK pattern,High,3,Sprint 1,2026-08-15,backend api
+S13,E2,Story,Design PostgreSQL schema,User SavedJob Contact JobCache tables,High,3,Sprint 2,2026-08-17,database
+S14,E2,Task,Set up Sequelize connected to PostgreSQL,Local install or via Docker Compose,High,3,Sprint 2,2026-08-18,database
+S15,E2,Story,Create User model and working migration,Sequelize model plus migration file,High,2,Sprint 2,2026-08-18,database
+S16,E2,Story,Build register endpoint,POST /api/auth/register with bcrypt password hashing,Highest,3,Sprint 2,2026-08-19,backend auth
+S17,E2,Story,Build login endpoint with JWT,POST /api/auth/login issues JWT in httpOnly cookie,Highest,3,Sprint 2,2026-08-20,backend auth
+S18,E2,Task,Add auth middleware protecting routes,middleware/auth.js reads JWT cookie,High,2,Sprint 2,2026-08-21,backend auth
+S19,E2,Story,Build job_cache table and hourly refresh cron job,node-cron refreshes RemoteOK and Adzuna data hourly,High,5,Sprint 2,2026-08-22,backend
+S20,E3,Story,Add loading and error states to JobsPage,useState and useEffect around the API call,Medium,2,Sprint 3,2026-08-24,frontend
+S21,E3,Story,Wire register and login forms to auth endpoints,Connect frontend forms to real backend endpoints,High,3,Sprint 3,2026-08-24,frontend auth
+S22,E3,Story,Add React Router v6 protected routes,Redirect unauthenticated users away from dashboard,High,2,Sprint 3,2026-08-25,frontend
+S23,E3,Task,Build reusable useAuth custom hook,Check login state anywhere in the app,Medium,2,Sprint 3,2026-08-25,frontend
+S24,E3,Story,Build save-job endpoint and Save button,POST /api/saved plus JobCard Save button,High,3,Sprint 3,2026-08-26,backend frontend
+S25,E3,Story,Build skill match score calculation,Pure JavaScript string matching no AI,High,3,Sprint 3,2026-08-27,frontend algorithm
+S26,E3,Task,Add match score badge sort and filter,Badge on JobCard sortable and filterable,Medium,2,Sprint 3,2026-08-28,frontend
+S27,E3,Story,Build user profile page,Role skills tags preferred location salary range,High,5,Sprint 3,2026-08-29,frontend
+S28,E3,Task,Install TypeScript and convert first component,Convert one small component to .tsx as a first test,Medium,2,Sprint 4,2026-08-31,typescript
+S29,E3,Story,Start Dashboard page with saved jobs table,Table of saved jobs with current status,High,3,Sprint 4,2026-08-31,frontend
+S30,E3,Task,Type API response shapes,Job User and SavedJob TypeScript interfaces,Medium,2,Sprint 4,2026-09-01,typescript
+S31,E3,Story,Add Dashboard stats summary by status,Grouped counts of applications by status,Medium,3,Sprint 4,2026-09-01,frontend
+S32,E3,Story,Add job listing filters,Title search remote hybrid on-site salary range,Medium,3,Sprint 4,2026-09-02,frontend
+S33,E3,Task,Polish Jobs page layout,Tailwind and shadcn/ui spacing cards typography,Low,2,Sprint 4,2026-09-03,frontend design
+S34,E3,Task,Add empty state illustrations,unDraw illustrations for no saved jobs yet,Low,1,Sprint 4,2026-09-04,frontend design
+S35,E4,Story,Build Kanban-style status tracker UI,Drag and drop or dropdown based status pipeline,Medium,5,,,frontend
+S36,E4,Story,Integrate Recharts bar chart for application stats,Visualize applications by status over time,Medium,3,,,frontend charts
+S37,E4,Task,Responsive layout polish pass,Mobile and tablet breakpoints across all pages,Low,3,,,frontend design
+S38,E5,Story,Build contact management CRUD,Name role email notes importance tag per company,High,5,,,backend frontend
+S39,E5,Story,Build AI outreach email generator with Gemini,One click generates personalised email draft,High,5,,,backend ai
+S40,E5,Task,Add AI generation rate limit,Max 10 AI generations per user per day,Medium,2,,,backend
+S41,E5,Task,Deploy backend and frontend to Render.com,Free tier Node service plus PostgreSQL via Neon,High,3,,,devops
+S42,E5,Task,Set up GitHub Actions CI,Run lint and tests on every pull request,Medium,3,,,devops
